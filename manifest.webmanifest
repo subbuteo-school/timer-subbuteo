@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "TIMER Subbuteo School",
+  "short_name": "Timer Subbuteo",
+  "description": "Timer da torneo per il subbuteo: due tempi, intervallo e avviso sonoro.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0a2e18",
+  "theme_color": "#0a2e18",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
