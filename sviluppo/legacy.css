@@ -1,0 +1,91 @@
+/* Disposizione semplice per browser vecchi (senza griglia, clamp, gap nei flex, aspect-ratio).
+   Si attiva da sola: lo script in <head> aggiunge la classe "legacy" quando serve. */
+html.legacy .bg,html.legacy .bg::before,html.legacy .bg::after{top:0;right:0;bottom:0;left:0}
+html.legacy .bg::before{top:-4%;right:-4%;bottom:-4%;left:-4%}
+
+/* Impostazioni */
+html.legacy .setup{display:block!important;height:auto!important;max-width:640px;padding:12px 16px 16px}
+html.legacy .setup>*,html.legacy .cards>*{margin-bottom:12px}
+html.legacy .hero{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+html.legacy .hero .logo{width:96px;height:97px;margin-right:16px;-webkit-flex:none;flex:none}
+html.legacy h1{font-size:3.4rem}
+html.legacy .school{font-size:1.5rem;margin-top:6px}
+html.legacy .hero .pwa-install{margin-top:10px;min-height:40px;padding:6px 16px;font-size:.95rem}
+html.legacy .pwa-install svg{margin-right:8px}
+html.legacy .cards{display:block!important}
+html.legacy .card{display:block!important;padding:16px}
+html.legacy h2,html.legacy .fold summary{font-size:1.4rem;margin:0 0 12px}
+html.legacy .fold{padding:0}
+html.legacy .fold summary{padding:16px;margin:0}
+html.legacy .fbody{display:block;padding:0 16px 16px}
+html.legacy .tiles{display:-webkit-box;display:-webkit-flex;display:flex!important}
+html.legacy .tile{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-height:86px!important;margin-left:10px;
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column!important;flex-direction:column!important;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+html.legacy .tile:first-child{margin-left:0}
+html.legacy .tile b{font-size:3rem!important;line-height:1}
+html.legacy .switch{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;min-height:54px!important;margin-top:10px;font-size:1rem!important;padding:8px 14px}
+html.legacy .switch>span{margin-right:12px}
+html.legacy .switch .knob{width:56px!important;height:30px!important}
+html.legacy .switch .knob::after{width:22px!important;height:22px!important}
+html.legacy .switch[aria-pressed="true"] .knob::after{-webkit-transform:translateX(26px)!important;transform:translateX(26px)!important}
+html.legacy .row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+html.legacy .row .switch{margin:0 10px 0 0;-webkit-box-flex:1;-webkit-flex:1;flex:1}
+html.legacy .row .small{min-height:48px;padding:6px 14px}
+html.legacy select{min-height:52px!important;font-size:1.1rem!important}
+html.legacy .open{display:block;position:fixed!important;left:0;right:0;bottom:10px;width:-webkit-calc(100% - 32px);width:calc(100% - 32px);max-width:608px;height:auto!important;min-height:76px!important;margin:0 auto!important;font-size:2.6rem!important;z-index:3}
+html.legacy .setup{padding-bottom:100px}
+html.legacy .foot{display:block!important;text-align:center!important;padding:12px 0 4px!important}
+html.legacy .foot .fi{display:block!important}
+html.legacy .foot p{margin:4px 0;white-space:normal}
+html.legacy .social{display:block;margin-bottom:8px}
+html.legacy .social a{display:inline-block;width:44px!important;height:44px!important;margin:0 5px;padding-top:11px;vertical-align:middle}
+html.legacy .social svg{width:20px!important;height:20px!important;display:block;margin:0 auto}
+html.legacy .pwa-sheet{top:0;right:0;bottom:0;left:0}
+html.legacy .pwa-sheet .ico svg{display:block}
+
+/* Impostazioni in orizzontale: impostazioni a sinistra (si scorrono), Start fisso a destra */
+@media (orientation:landscape) and (max-height:700px){
+  html.legacy .setup{max-width:none;margin:0;padding:12px 16px;padding-right:-webkit-calc(30% + 32px);padding-right:calc(30% + 32px)}
+  html.legacy .open{position:fixed!important;top:12px;right:16px;bottom:12px;left:auto;width:30%;max-width:none;height:-webkit-calc(100vh - 24px)!important;height:calc(100vh - 24px)!important;min-height:0!important;margin:0!important;font-size:2.4rem!important;z-index:3}
+  html.legacy .hero .logo{width:64px;height:65px}
+  html.legacy h1{font-size:2.4rem}
+  html.legacy .school{font-size:1.15rem}
+  html.legacy .tile{min-height:64px!important}
+  html.legacy .tile b{font-size:2.2rem!important}
+}
+
+/* Partita */
+html.legacy .match{top:0;right:0;bottom:0;left:0;display:-webkit-box;display:-webkit-flex;display:flex!important;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;padding:12px 16px 14px}
+html.legacy .match>*{margin-bottom:12px}
+html.legacy .match>*:last-child{margin-bottom:0}
+html.legacy .top{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between}
+html.legacy .top .logo{width:48px;height:48px}
+html.legacy .board{-webkit-box-flex:1;-webkit-flex:1;flex:1;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+html.legacy .half{font-size:1.8rem}
+html.legacy .pips{margin-left:14px}
+html.legacy .pip+.pip{margin-left:8px}
+html.legacy .digits{font-size:30vw!important;line-height:.95}
+html.legacy .ctl{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end}
+html.legacy .ctl .rst{margin-right:10px}
+html.legacy .ctl .go{-webkit-box-flex:1;-webkit-flex:1;flex:1;font-size:2rem}
+@media (orientation:landscape){
+  html.legacy .digits{font-size:34vh!important}
+}
+@media (max-height:500px) and (orientation:landscape){
+  html.legacy .match{display:block!important}
+  html.legacy .top{position:absolute;top:10px;left:16px;right:16px;margin:0}
+  html.legacy .top .logo{width:34px;height:34px}
+  html.legacy .board{position:absolute;top:62px;left:16px;right:-webkit-calc(26vw + 28px);right:calc(26vw + 28px);bottom:14px;margin:0;padding:8px}
+  html.legacy .ctl{position:absolute;top:62px;right:16px;bottom:14px;width:26vw;margin:0;-webkit-box-orient:vertical;-webkit-box-direction:reverse;-webkit-flex-direction:column-reverse;flex-direction:column-reverse;-webkit-align-items:stretch;align-items:stretch}
+  html.legacy .ctl .go{min-height:0}
+  html.legacy .ctl .rst{margin:8px 0 0;width:100%}
+  html.legacy .half{font-size:1.2rem}
+  html.legacy .digits{font-size:38vh!important}
+}
+
+@media (orientation:portrait) and (max-width:600px){
+  html.legacy .digits{font-size:40vw!important}
+  html.legacy .ctl .go{min-height:64px;font-size:1.6rem}
+}
+/* deve restare in fondo: ciò che è nascosto resta nascosto */
+html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.legacy .open[hidden]{display:none!important}
