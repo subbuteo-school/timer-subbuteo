@@ -633,11 +633,9 @@ html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.
   function fsLabel(){ $('fs').textContent=inFs()?'Esci da schermo intero':'Schermo intero'; }
   ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(function(ev){ document.addEventListener(ev,fsLabel); });
   if(!canFs){ $('fs').hidden=true; }
-  var firstClick=function(){ document.removeEventListener('click',firstClick,true); enterFs(); fsLabel(); };
-  document.addEventListener('click',firstClick,true);
 
   function openMatch(){
-    $('setup').hidden=true; $('match').hidden=false; enterFs(); fsLabel(); requestWake(); render();
+    $('setup').hidden=true; $('match').hidden=false; fsLabel(); requestWake(); render();
   }
   function closeMatch(){
     if(resting){resting=false;clearInterval(timer);releaseWake();}
