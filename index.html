@@ -636,7 +636,7 @@ html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.
   ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(function(ev){ document.addEventListener(ev,fsLabel); });
 
   function openMatch(){
-    $('setup').hidden=true; $('match').hidden=false; fsLabel(); requestWake(); render();
+    $('setup').hidden=true; $('match').hidden=false; if(!window.__PWA_INSTALLED__){enterFs();} fsLabel(); requestWake(); render();
   }
   function closeMatch(){
     if(resting){resting=false;clearInterval(timer);releaseWake();}
@@ -646,6 +646,12 @@ html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.
 
   $('open').addEventListener('click',function(){ audio(); openMatch(); });
   $('back').addEventListener('click',closeMatch);
+  /* Nel browser lo schermo intero parte al primo tocco (il browser lo permette solo dopo un tocco).
+     Nell'app installata no: è già a tutto schermo dal manifest, e così non compare l'avviso del browser. */
+  if(!window.__PWA_INSTALLED__){
+    var firstClick=function(){ document.removeEventListener('click',firstClick,true); enterFs(); fsLabel(); };
+    document.addEventListener('click',firstClick,true);
+  }
   $('fs').addEventListener('click',function(){ if(inFs()){exitFs();}else{enterFs();} });
   $('go').addEventListener('click',function(){
     if(finished){ half=(half===1)?2:1; resetHalf(); if(half===2){start();} return; }
