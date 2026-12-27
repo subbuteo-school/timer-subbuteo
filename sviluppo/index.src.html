@@ -304,6 +304,15 @@ button:active,.social a:active{transform:scale(.96);transition-duration:.1s}
 @media (max-height:500px) and (orientation:landscape){
 .digits{font-size:max(3rem,min(46cqw,calc((100cqh - 86px) * 1.1)))}
 .match[data-run="1"] .ctl .go{min-height:0}
+/* Telefono in orizzontale: comandi in una colonna stretta, cifre a tutta altezza. */
+html:not(.legacy) .match{grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:auto minmax(0,1fr);gap:8px 10px}
+html:not(.legacy) .match .board{grid-column:1;grid-row:1/3;border-radius:30px}
+html:not(.legacy) .match .top{grid-column:2;grid-row:1;flex-direction:column;align-items:stretch;gap:8px}
+html:not(.legacy) .match .top .logo{position:static;order:-1;align-self:center;height:44px;-webkit-transform:none;transform:none}
+html:not(.legacy) .match .top .small{padding:6px 8px}
+html:not(.legacy) .match .ctl{grid-column:2;grid-row:2;min-height:0}
+html:not(.legacy) .match .ctl .go{padding:8px;font-size:1.35rem;border-radius:26px}
+html:not(.legacy) .match .ctl .rst{min-width:0}
 }
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -350,7 +359,7 @@ button:active,.social a:active{transform:scale(.96);transition-duration:.1s}
       <a href="https://www.instagram.com/subbuteo_school/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
     </nav>
     <div class="fi"><p>by <b>Subbuteo School</b></p>
-    <p class="ver">Versione <span id="appVer">2.2</span></p></div>
+    <p class="ver">Versione <span id="appVer">2.3</span></p></div>
   </footer>
   </div>
   <button class="open" id="open">Start</button>
