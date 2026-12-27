@@ -297,7 +297,9 @@ button:active,.social a:active{transform:scale(.96);transition-duration:.1s}
 /* A cronometro avviato il pulsante si fa basso e scuro: comanda il tempo. */
 .match[data-run="1"] .ctl .go{min-height:52px;font-size:1.35rem;color:#f2efe3;background:#1a4f33;animation:none}
 .match[data-run="1"] .ctl .go:hover{background:#235f3d}
-.digits{line-height:.82;margin:.07em 0 .01em;font-size:3rem;font-size:max(3rem,min(46cqw,calc((100cqh - 134px) * 1.1)))}
+/* senza misure "cq" (browser 2021-2022) le cifre si regolano sullo schermo */
+.digits{line-height:.82;margin:.07em 0 .01em;font-size:36vw;font-size:max(3rem,min(36vw,calc((100vh - 320px) * 1.1)))}
+@supports (font-size:1cqw){.digits{font-size:3rem;font-size:max(3rem,min(43cqw,calc((100cqh - 134px) * 1.1)))}}
 .bar i{transition:width .3s linear}
 
 /* Passaggi tra i momenti della partita */
@@ -310,10 +312,11 @@ button:active,.social a:active{transform:scale(.96);transition-duration:.1s}
 @keyframes swap{from{opacity:0;transform:translateY(8px)}}
 @keyframes ink{from{color:transparent}}
 @media (max-height:500px) and (orientation:landscape){
-.digits{font-size:3rem;font-size:max(3rem,min(46cqw,calc((100cqh - 86px) * 1.1)))}
+.digits{font-size:30vw;font-size:max(3rem,min(30vw,calc((100vh - 128px) * 1.1)))}
+@supports (font-size:1cqw){.digits{font-size:3rem;font-size:max(3rem,min(43cqw,calc((100cqh - 86px) * 1.1)))}}
 .match[data-run="1"] .ctl .go{min-height:0}
 /* Telefono in orizzontale: comandi in una colonna stretta, cifre a tutta altezza. */
-html:not(.legacy) .match{grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:auto minmax(0,1fr);gap:8px 10px}
+html:not(.legacy) .match{grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:auto minmax(0,1fr);gap:8px 10px;padding-left:0px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:0px;padding-right:max(16px,env(safe-area-inset-right,0px))}
 html:not(.legacy) .match .board{grid-column:1;grid-row:1/3;border-radius:30px}
 html:not(.legacy) .match .top{grid-column:2;grid-row:1;flex-direction:column;align-items:stretch;gap:8px}
 html:not(.legacy) .match .top .logo{position:static;order:-1;align-self:center;height:44px;-webkit-transform:none;transform:none}
@@ -322,6 +325,7 @@ html:not(.legacy) .match .ctl{grid-column:2;grid-row:2;min-height:0}
 html:not(.legacy) .match .ctl .go{padding:8px;font-size:1.35rem;border-radius:26px}
 html:not(.legacy) .match .ctl .rst{min-width:0}
 }
+@media (max-height:300px) and (orientation:landscape){html:not(.legacy) .match .top .logo{display:none}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style id="legacy">
@@ -411,9 +415,13 @@ html.legacy .ctl .go{-webkit-box-flex:1;-webkit-flex:1;flex:1;font-size:2rem}
 }
 
 @media (orientation:portrait) and (max-width:600px){
-  html.legacy .digits{font-size:40vw!important}
+  html.legacy .digits{font-size:36vw!important}
   html.legacy .ctl .go{min-height:64px;font-size:1.6rem}
 }
+/* Più leggero: niente foto di sfondo, animazioni, sfocature e ombre. */
+html.legacy *,html.legacy *::before,html.legacy *::after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-filter:none!important;filter:none!important;text-shadow:none!important;box-shadow:none!important}
+html.legacy .bg::before,html.legacy .open::before{display:none!important}
+html.legacy .card,html.legacy .board,html.legacy .pwa-sheet .ps{background:#0c381f}
 /* deve restare in fondo: ciò che è nascosto resta nascosto */
 html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.legacy .open[hidden]{display:none!important}
 
@@ -461,7 +469,7 @@ html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.
       <a href="https://www.instagram.com/subbuteo_school/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
     </nav>
     <div class="fi"><p>by <b>Subbuteo School</b></p>
-    <p class="ver">Versione <span id="appVer">2.3</span></p></div>
+    <p class="ver">Versione <span id="appVer">2.4</span></p></div>
   </footer>
   </div>
   <button class="open" id="open">Start</button>

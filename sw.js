@@ -1,5 +1,5 @@
 /* Service worker: rende il timer installabile e utilizzabile offline. */
-var VERSION = 'timer-subbuteo-2.3-r9';
+var VERSION = 'timer-subbuteo-2.4-r10';
 var SHELL = [
   './',
   './index.html',
