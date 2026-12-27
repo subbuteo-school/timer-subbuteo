@@ -42,6 +42,14 @@ if(!ok){d.className+=' legacy';}})();
 .pwa-sheet ol{margin:0;padding-left:1.3em;line-height:1.5}
 .pwa-sheet li{margin:6px 0}
 .pwa-sheet .x{position:absolute;top:10px;right:10px;width:40px;min-height:40px;padding:0;border-radius:50%;font-size:1.3rem}
+.resume-sheet{align-items:center;padding-bottom:16px}
+.resume-sheet .ps{background:#0c381f;text-align:center;padding:22px 18px 18px}
+.resume-sheet h2{margin:0 0 6px}
+.resume-sheet p{margin:0}
+.resume-sheet .rt{margin:4px 0 16px;font:900 5rem/1 "Big Shoulders Display","Arial Narrow",Impact,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.resume-sheet button{display:block;width:100%}
+.resume-sheet .yes{min-height:64px;margin-bottom:10px;font-size:1.4rem;color:#06210f;background:#58e04e}
+.resume-sheet .yes:hover{background:#7bf070}
 .pwa-sheet .ico{display:inline-flex;vertical-align:-4px;width:22px;height:22px;border-radius:6px;background:#1a4f33;background:var(--key);align-items:center;justify-content:center}
 .pwa-sheet .ico svg{width:15px;height:15px}
 .hero .pwa-install{margin-top:12px}
@@ -409,11 +417,19 @@ html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.
       <a href="https://www.instagram.com/subbuteo_school/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
     </nav>
     <div class="fi"><p>by <b>Subbuteo School</b></p>
-    <p class="ver">Versione <span id="appVer">2.0</span></p></div>
+    <p class="ver">Versione <span id="appVer">2.1</span></p></div>
   </footer>
   </div>
   <button class="open" id="open">Start</button>
 </main>
+
+<div class="pwa-sheet resume-sheet" id="resumeSheet" hidden><div class="ps" role="dialog" aria-modal="true" aria-labelledby="resumeT" aria-describedby="resumeHalf resumeTime">
+  <h2 id="resumeT">Partita interrotta</h2>
+  <p id="resumeHalf"></p>
+  <div class="rt" id="resumeTime"></div>
+  <button class="yes" id="resumeYes">Riprendi partita</button>
+  <button id="resumeNo">Nuova partita</button>
+</div></div>
 
 <section class="match" id="match" hidden>
   <div class="top">
@@ -499,6 +515,45 @@ html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.
     return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;
   }
 
+  /* Ripresa della partita: lo stato si salva a ogni secondo e si ripropone alla riapertura.
+     Si riparte dal tempo segnato alla chiusura; dopo 6 ore la partita non viene più proposta. */
+  var SAVE='sub_partita', MAXAGE=6*3600000, saveOn=false, lastSave=null;
+  function saveMatch(){
+    if(!saveOn){return;}
+    var on=finished?half===1:(half===2||remaining<len*60000), o='';
+    if(on){
+      o=JSON.stringify({len:len,half:half,left:Math.max(0,Math.ceil(remaining/1000)),fin:finished,
+        rest:resting?Math.max(1,Math.ceil((restEnd-Date.now())/1000)):0});
+    }
+    if(o===lastSave){return;}
+    lastSave=o;
+    try{ if(o){localStorage.setItem(SAVE,Date.now()+'|'+o);}else{localStorage.removeItem(SAVE);} }catch(e){}
+  }
+  function loadMatch(){
+    try{
+      var r=localStorage.getItem(SAVE); if(!r){return null;}
+      var i=r.indexOf('|'), age=Date.now()-parseInt(r.slice(0,i),10), o=JSON.parse(r.slice(i+1));
+      if(!(age<MAXAGE)||[10,12,15].indexOf(o.len)<0||(o.half!==1&&o.half!==2)||!(o.left>=0&&o.left<=o.len*60)||!(o.rest>=0&&o.rest<=270)){return null;}
+      return o;
+    }catch(e){return null;}
+  }
+  function askResume(o){
+    var sh=$('resumeSheet');
+    $('resumeHalf').textContent=o.rest?'Intervallo':(o.fin?'Fine primo tempo':(o.half===1?'Primo tempo':'Secondo tempo'));
+    $('resumeTime').textContent=fmt((o.rest||o.left)*1000);
+    $('resumeYes').onclick=function(){
+      audio(); sh.hidden=true;
+      len=o.len; half=o.half; finished=!!o.fin; remaining=o.left*1000;
+      if(finished&&o.rest){
+        resting=true; restEnd=Date.now()+o.rest*1000; if(restMs<o.rest*1000){restMs=o.rest*1000;}
+        clearInterval(timer); timer=setInterval(tick,100);
+      }
+      saveOn=true; openMatch();
+    };
+    $('resumeNo').onclick=function(){ sh.hidden=true; saveOn=true; render(); };
+    sh.hidden=false; $('resumeYes').focus();
+  }
+
   function render(){
     lenBtns.forEach(function(b){ b.setAttribute('aria-pressed',String(parseInt(b.dataset.len,10)===len)); });
     $('sound').setAttribute('aria-pressed',String(soundOn));
@@ -524,6 +579,7 @@ html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.
       $('reset').disabled=false;
     }
     document.title=(running?fmt(remaining)+' · ':'')+'TIMER Subbuteo School';
+    saveMatch();
   }
 
   function tick(){
@@ -681,6 +737,8 @@ html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.
   });
 
   render();
+  var saved=loadMatch();
+  if(saved){askResume(saved);}else{saveOn=true;render();}
 })();
 </script>
 <script>
