@@ -84,8 +84,12 @@ html.legacy .ctl .go{-webkit-box-flex:1;-webkit-flex:1;flex:1;font-size:2rem}
 }
 
 @media (orientation:portrait) and (max-width:600px){
-  html.legacy .digits{font-size:40vw!important}
+  html.legacy .digits{font-size:36vw!important}
   html.legacy .ctl .go{min-height:64px;font-size:1.6rem}
 }
+/* Più leggero: niente foto di sfondo, animazioni, sfocature e ombre. */
+html.legacy *,html.legacy *::before,html.legacy *::after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-filter:none!important;filter:none!important;text-shadow:none!important;box-shadow:none!important}
+html.legacy .bg::before,html.legacy .open::before{display:none!important}
+html.legacy .card,html.legacy .board,html.legacy .pwa-sheet .ps{background:#0c381f}
 /* deve restare in fondo: ciò che è nascosto resta nascosto */
 html.legacy [hidden],html.legacy .setup[hidden],html.legacy .match[hidden],html.legacy .open[hidden]{display:none!important}
